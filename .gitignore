@@ -1,0 +1,8 @@
+# Filter folder cache bawaan Python
+__pycache__/
+
+# Filter all file PDF hasil uji coba di komputer lokal
+*.pdf
+
+# Filter user/pass
+User-Password.*
