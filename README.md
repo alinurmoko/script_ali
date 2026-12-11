@@ -27,3 +27,10 @@ How to Use
 3. When prompted, type or paste the path to the folder containing your PDF files.
 
 4. The script will merge them and save the output as hasil_gabungan.pdf in the same folder.
+
+---
+
+# Prototype deteksi kapal SAR (deep learning)
+
+Lihat folder [`sar_ship_detection/`](sar_ship_detection/README.md): notebook training YOLO26 (SARDet-100K + OSSDD)
+dan uji coba pada Sentinel-1 di perairan Indonesia, berjalan di Kaggle/Colab GPU gratis.
