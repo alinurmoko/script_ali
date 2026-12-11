@@ -1,0 +1,14 @@
+ultralytics>=8.4
+numpy
+scipy
+opencv-python-headless
+rasterio>=1.3
+shapely>=2
+pystac-client
+planetary-computer
+global-land-mask
+huggingface_hub
+kagglehub
+folium
+pandas
+pytest
