@@ -43,6 +43,8 @@ diunduh ke disk VM Colab lewat `kagglehub`, bobot disimpan ke Google Drive.
 | `sarship/gee.py` | Alternatif sumber data: Google Earth Engine |
 | `sarship/detect.py` | Deteksi bertile (sliding window) untuk citra besar + NMS |
 | `sarship/cfar.py` | Baseline CA-CFAR |
+| `sarship/gfw.py` | Validasi dengan Global Fishing Watch API (deteksi SAR GFW + AIS) |
+| `notebooks/03_validasi_gfw.ipynb` | Bandingkan hasil notebook 02 dengan GFW; token disimpan di Kaggle Secrets |
 | `sarship/geo.py` | Pixel → lon/lat, buang daratan, ekspor GeoJSON/CSV, quicklook |
 | `configs/aoi_indonesia.json` | Kotak wilayah uji (silakan tambah) |
 | `tests/` | Uji dengan data sintetis: `pytest -q sar_ship_detection/tests` |

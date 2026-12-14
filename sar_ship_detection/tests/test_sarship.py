@@ -188,3 +188,27 @@ def test_ossdd_shard(tmp_path):
     assert st == dict(images=1, boxes=1)
     v = [float(x) for x in (tmp_path / "out/labels/train/ossdd_s001.txt").read_text().split()]
     np.testing.assert_allclose(v[1:], [37.5 / 120, 22.5 / 100, 15 / 120, 5 / 100], atol=1e-6)
+
+
+def test_gfw_parse_match_evaluate():
+    import io, zipfile
+    from datetime import datetime
+    from sarship import gfw
+    payload = {"entries": [{"public-global-sar-presence:v3.0": [
+        {"date": "2026-12-07 23:00", "lat": 2.50, "lon": 100.70, "detections": 1},
+        {"date": "2026-12-07 23:00", "lat": 2.60, "lon": 100.80, "detections": 1}]}]}
+    raw = json.dumps(payload).encode()
+    buf = io.BytesIO()
+    with zipfile.ZipFile(buf, "w") as zf:
+        zf.writestr("report.json", raw)
+    assert len(gfw._parse(raw)) == 2 and len(gfw._parse(buf.getvalue())) == 2
+    s, e, t = gfw.day_window("2026-12-07T23:03:48")
+    assert (s, e) == ("2026-12-07", "2026-12-09")
+    ais = [{"date": "2026-12-07 23:00", "lat": 2.5001, "lon": 100.7001},
+           {"date": "2026-12-07 10:00", "lat": 2.60, "lon": 100.80}]
+    ais_t = gfw.filter_hours(ais, t)
+    assert len(ais_t) == 1
+    yolo = [dict(lat=2.5003, lon=100.7002), dict(lat=2.6002, lon=100.8001), dict(lat=2.9, lon=100.9)]
+    ev = gfw.evaluate(yolo, gfw._parse(raw), ais_t)
+    assert ev["cocok_gfw"] == 2 and ev["presisi_vs_gfw"] == round(2 / 3, 3) and ev["recall_vs_gfw"] == 1.0
+    assert ev["yolo_ada_ais"] == 1 and ev["kandidat_dark"] == 1
